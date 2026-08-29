@@ -17,6 +17,10 @@ import AdminShopify from "./pages/AdminShopify";
 import Health from "./pages/Health";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
+import Millets from "./pages/Millets";
+import GrainPassport from "./pages/GrainPassport";
+import FindYourMillet from "./pages/FindYourMillet";
+import FinderResult from "./pages/FinderResult";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -31,6 +35,10 @@ function App() {
             <Route path="/collections/:slug" element={<BestSellers />} />
             <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/admin/shopify" element={<AdminShopify />} />
+            <Route path="/millets" element={<Millets />} />
+            <Route path="/millets/:slug" element={<GrainPassport />} />
+            <Route path="/find-your-millet" element={<FindYourMillet />} />
+            <Route path="/find-your-millet/result" element={<FinderResult />} />
             <Route path="/health" element={<Health />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { productAPI, categoryAPI, testimonialAPI } from '../services/api';
@@ -278,6 +278,24 @@ const Home = () => {
                 Our story
               </Link>
             </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 1 }}
+            className="mt-7"
+          >
+            <Link
+              to="/find-your-millet?src=home_hero"
+              data-testid="hero-find-your-millet"
+              className="group inline-flex items-center gap-2 text-cream/80 hover:text-gold text-sm transition-colors"
+            >
+              <Sparkles className="w-4 h-4 text-gold" />
+              Not sure where to start?
+              <span className="underline underline-offset-4 decoration-gold/60 group-hover:decoration-gold font-medium">Find Your Millet</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </motion.div>
         </motion.div>
       </section>

@@ -9,6 +9,7 @@ import { Toaster } from '../components/ui/sonner';
 import { logger } from '../utils/logger';
 import { TruncatedText } from '../components/TruncatedText';
 import { Img } from '../components/Img';
+import { PassportSummary } from '../components/PassportSummary';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -161,6 +162,8 @@ const ProductDetail = () => {
               testId="product-detail-description"
             />
             <p className="text-sm italic text-ink mb-7">{product.profile}</p>
+
+            <PassportSummary product={product} />
 
             <div className="w-12 h-px bg-gold mb-7"></div>
 

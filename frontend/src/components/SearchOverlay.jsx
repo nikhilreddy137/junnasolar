@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { Search as SearchIcon, X, Loader2 } from 'lucide-react';
+import { Search as SearchIcon, X, Loader2, Sparkles } from 'lucide-react';
 import { productAPI } from '../services/api';
 import { logger } from '../utils/logger';
 
@@ -125,6 +125,14 @@ const SearchOverlay = ({ onClose }) => {
             <div className="p-10 text-center" data-testid="search-no-results">
               <p className="font-serif text-2xl text-charcoal mb-2">No matches for &ldquo;{query}&rdquo;</p>
               <p className="text-sm text-ink font-light">Try a broader keyword like &ldquo;millet&rdquo; or &ldquo;oil&rdquo;.</p>
+              <Link
+                to="/find-your-millet?src=search_empty"
+                onClick={onClose}
+                data-testid="search-finder-link"
+                className="mt-5 inline-flex items-center gap-2 text-sm text-leaf font-medium hover:text-jaggery transition-colors"
+              >
+                <Sparkles className="w-4 h-4" /> Can&apos;t find it? Let us help you choose →
+              </Link>
             </div>
           )}
 

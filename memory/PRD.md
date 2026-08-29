@@ -1,0 +1,33 @@
+# Shathabdhi Organics — PRD & Progress
+
+## Original Problem Statement
+Restore the Shathabdhi Organics website from GitHub (nikhilreddy137/shathabdhiorganics), fully functional, connected to the live Shopify store (c33fcd-d5.myshopify.com) for real products/images/checkout.
+
+## Architecture
+- Frontend: React (CRA) + Tailwind, custom Shadcn-style UI, framer-motion. `/app/frontend`
+- Backend: FastAPI + MongoDB (Motor). `/app/backend/server.py`. All routes under `/api`.
+- Shopify: Admin API sync (products → Mongo `products` collection, ~164 visible), Storefront API checkout. Tokens in `/app/backend/.env`.
+- Analytics: POST `/api/analytics/events` → `analytics_events` collection.
+
+## Implemented (history)
+- 2026-06 (earlier session): Repo restored, Shopify sync, duplicate/broken-image cleanup (164 clean products), category thumbnails fixed, checkout wired.
+- 2026-06 (this session): **Find Your Millet + Grain Passport (PRD Phase 1)** — user-supplied PRD, mobile-first. Tested by testing agent: 100% pass (iteration_1.json).
+  - Shared content layer (pre-existing in repo, now wired): `src/data/grains.js` (10 grains + BUNDLES), `src/data/recipes.js` (12 recipes), `src/lib/grainCatalog.js` (deterministic scoring, encode/decode answer codes), `src/lib/track.js`.
+  - `/find-your-millet` (FindYourMillet.jsx): intro + 5 one-per-screen questions, progress, back preserves answers, Q3-Q5 skippable, Q5 multi-select, localStorage persistence (`finder_answers_v1`), ~900ms loading, navigates to result with answer code in URL.
+  - `/find-your-millet/result?c=<code>` (FinderResult.jsx): answer chips + Edit answers, winner card (reason, qty, add to cart, passport link), max 2 results for first_time, runners-up, expandable recipe card, bundle card, Copy link / WhatsApp share / Start over. NO catalogue grid (PRD hard rule). Empty-result fallback → bundle.
+  - `/millets` (Millets.jsx, pre-existing, now routed): 10 passport cards + filters.
+  - `/millets/:slug` (GrainPassport.jsx): all 14 PRD sections, format chips → real SKUs, recipes accordions, JSON-LD Product+HowTo, CTA add-to-cart + finder link.
+  - Entry points: home hero link, FinderBar on /collections pages, 'Grain Guide' header nav, mobile sticky bar Find button, empty-search link, PassportSummary block on millet PDPs.
+  - Analytics events fired per PRD (finder_started/answered/skipped/completed/add_to_cart, passport_viewed/format_click/to_pdp etc.).
+  - Skipped by user choice: email-my-result (WhatsApp/copy-link instead).
+
+## Backlog / Roadmap
+- P1 (PRD Phase 2): /millets/compare side-by-side view; low-result-combination alerts dashboard; "quickest recipe for this grain" module.
+- P2 (PRD Phase 3): Telugu/Hindi passports; restock alerts; WhatsApp finder entry.
+- P2: Analytics dashboard (drop-off by question, result→cart conversion) — events already stored in Mongo.
+- Note: passport pages are client-rendered (CRA); PRD asked for SSR for SEO — JSON-LD + meta implemented, true SSR would need framework change.
+
+## Key notes for future agents
+- Never overwrite .env files (live Shopify tokens).
+- Product→grain mapping is regex-based (`grain.match` in grains.js); product tags inferred in grainCatalog.js (inferFormat/inferPrepBand/inferUseCases).
+- Backend regression tests: /app/backend/tests/test_finder_and_analytics.py.

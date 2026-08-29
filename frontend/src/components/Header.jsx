@@ -13,6 +13,7 @@ const Header = () => {
 
   const navItems = [
     { name: 'Millets', href: '/collections/millets' },
+    { name: 'Grain Guide', href: '/millets' },
     { name: 'Flours', href: '/collections/millet-flours' },
     { name: 'Ravas', href: '/collections/idli-and-upma-ravas' },
     { name: 'Rices', href: '/collections/rices' },

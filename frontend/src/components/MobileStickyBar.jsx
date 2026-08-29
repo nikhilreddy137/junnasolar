@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ShoppingBag, MessageCircle, ArrowRight } from 'lucide-react';
+import { ShoppingBag, MessageCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 
 /**
@@ -17,7 +17,7 @@ const MobileStickyBar = () => {
   const location = useLocation();
 
   // Hide on contact (form already prominent)
-  const hideOnPaths = ['/contact', '/product'];
+  const hideOnPaths = ['/contact', '/product', '/find-your-millet'];
   const shouldHide = hideOnPaths.some((p) => location.pathname.startsWith(p));
 
   useEffect(() => {
@@ -51,6 +51,17 @@ const MobileStickyBar = () => {
         >
           <MessageCircle className="w-4 h-4 text-emerald-400" />
         </a>
+
+        {/* Find Your Millet */}
+        <Link
+          to="/find-your-millet?src=mobile_nav"
+          aria-label="Find your millet"
+          data-testid="mobile-sticky-find"
+          className="flex flex-col items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition-all flex-shrink-0"
+        >
+          <Sparkles className="w-3.5 h-3.5 text-gold" />
+          <span className="text-[7px] uppercase tracking-widest text-cream/80 mt-0.5">Find</span>
+        </Link>
 
         {/* Primary CTA — Shop Now */}
         <Link

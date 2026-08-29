@@ -12,6 +12,7 @@ import { SortSheet, sortLabel } from '../components/catalog/SortSheet';
 import { CategoryRail, slugify } from '../components/catalog/CategoryRail';
 import { EditorialCard, EDITORIAL_CARDS } from '../components/catalog/EditorialCard';
 import { Reveal } from '../components/motion/Primitives';
+import { FinderBar } from '../components/FinderBar';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/shathabdhiorganics/';
 
@@ -193,6 +194,8 @@ const BestSellers = () => {
   return (
     <div className="min-h-screen bg-cream" data-testid="best-sellers-page">
       <Toaster position="top-right" />
+
+      <FinderBar />
 
       {/* Collection header */}
       <header className="max-w-7xl mx-auto px-4 pt-12 md:pt-16 pb-8">
