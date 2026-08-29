@@ -10,6 +10,7 @@ import { logger } from '../utils/logger';
 import { TruncatedText } from '../components/TruncatedText';
 import { Img } from '../components/Img';
 import { PassportSummary } from '../components/PassportSummary';
+import { CookWithThis } from '../components/recipes/CookWithThis';
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -361,6 +362,8 @@ const ProductDetail = () => {
           </div>
         </div>
       )}
+
+      {product && <CookWithThis product={product} />}
     </div>
   );
 };

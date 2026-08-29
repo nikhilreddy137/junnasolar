@@ -21,6 +21,8 @@ import Millets from "./pages/Millets";
 import GrainPassport from "./pages/GrainPassport";
 import FindYourMillet from "./pages/FindYourMillet";
 import FinderResult from "./pages/FinderResult";
+import Recipes from "./pages/Recipes";
+import RecipeDetail from "./pages/RecipeDetail";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -39,6 +41,8 @@ function App() {
             <Route path="/millets/:slug" element={<GrainPassport />} />
             <Route path="/find-your-millet" element={<FindYourMillet />} />
             <Route path="/find-your-millet/result" element={<FinderResult />} />
+            <Route path="/recipes" element={<Recipes />} />
+            <Route path="/recipes/:slug" element={<RecipeDetail />} />
             <Route path="/health" element={<Health />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />

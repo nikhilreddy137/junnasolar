@@ -5,7 +5,7 @@ import { Seo } from '../components/Seo';
 import { Reveal } from '../components/motion/Primitives';
 import { Toaster, toast } from '../components/ui/sonner';
 import { getGrainBySlug, GRAINS, USE_CASES, FORMATS, BEGINNER_LABELS } from '../data/grains';
-import { getRecipesForGrain } from '../data/recipes';
+import { getRecipesForGrain, formatIngredient } from '../data/recipes';
 import { buildGrainCatalog } from '../lib/grainCatalog';
 import { productAPI } from '../services/api';
 import { useCart } from '../contexts/CartContext';
@@ -44,12 +44,14 @@ const RecipeAccordion = ({ recipe }) => {
       {open && (
         <div className="mt-3 grid sm:grid-cols-2 gap-4 text-sm text-ink animate-in fade-in duration-300">
           <div>
-            <p className="text-xs uppercase tracking-wider text-charcoal font-semibold mb-2">Ingredients</p>
-            <ul className="space-y-1">{recipe.ingredients.map((i) => <li key={i}>· {i}</li>)}</ul>
+            <p className="text-xs uppercase tracking-wider text-charcoal font-semibold mb-2">Ingredients</p>            <ul className="space-y-1">{recipe.items.map((i) => <li key={i.label}>· {formatIngredient(i)}</li>)}</ul>
           </div>
           <div>
             <p className="text-xs uppercase tracking-wider text-charcoal font-semibold mb-2">Steps</p>
             <ol className="space-y-1 list-decimal list-inside">{recipe.steps.map((s) => <li key={s}>{s}</li>)}</ol>
+            <Link to={`/recipes/${recipe.slug}?src=passport`} className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.06em] text-jaggery hover:text-soil transition-colors mt-3">
+              Full recipe & basket <ArrowRight className="w-3 h-3" />
+            </Link>
           </div>
         </div>
       )}

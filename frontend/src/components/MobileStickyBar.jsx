@@ -17,7 +17,7 @@ const MobileStickyBar = () => {
   const location = useLocation();
 
   // Hide on contact (form already prominent)
-  const hideOnPaths = ['/contact', '/product', '/find-your-millet'];
+  const hideOnPaths = ['/contact', '/product', '/find-your-millet', '/recipes/'];
   const shouldHide = hideOnPaths.some((p) => location.pathname.startsWith(p));
 
   useEffect(() => {

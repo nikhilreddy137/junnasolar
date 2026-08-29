@@ -7,6 +7,7 @@ import { productAPI } from '../services/api';
 import { useCart } from '../contexts/CartContext';
 import { scoreFinder, decodeAnswers, buildReason } from '../lib/grainCatalog';
 import { USE_CASES, FORMATS, PREP_BANDS, AUDIENCES, BEGINNER_LABELS } from '../data/grains';
+import { formatIngredient } from '../data/recipes';
 import { track } from '../lib/track';
 import { logger } from '../utils/logger';
 import { FINDER_STORAGE_KEY } from './FindYourMillet';
@@ -33,6 +34,13 @@ const RecipeCard = ({ recipe, onAddGrain, grainName }) => {
       </p>
       <h3 className="font-display text-h3 text-charcoal">{recipe.title}</h3>
       <p className="text-xs text-ink mt-1 mb-3">Serves {recipe.serves} · {recipe.difficulty}{recipe.is_kid_friendly ? ' · Kid-friendly' : ''}</p>
+      <Link
+        to={`/recipes/${recipe.slug}?src=finder`}
+        data-testid="finder-recipe-full-link"
+        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.06em] text-jaggery hover:text-soil transition-colors min-h-[40px] mr-4"
+      >
+        Full recipe & basket <ArrowRight className="w-3.5 h-3.5" />
+      </Link>
       <button
         type="button"
         onClick={() => { setOpen(!open); if (!open) track('finder_recipe_click', { slug: recipe.slug }); }}
@@ -46,7 +54,7 @@ const RecipeCard = ({ recipe, onAddGrain, grainName }) => {
         <div className="mt-3 grid sm:grid-cols-2 gap-4 text-sm text-ink animate-in fade-in duration-300">
           <div>
             <p className="text-xs uppercase tracking-wider text-charcoal font-semibold mb-2">Ingredients</p>
-            <ul className="space-y-1.5">{recipe.ingredients.map((ing) => <li key={ing}>· {ing}</li>)}</ul>
+            <ul className="space-y-1.5">{recipe.items.map((ing) => <li key={ing.label}>· {formatIngredient(ing)}</li>)}</ul>
           </div>
           <div>
             <p className="text-xs uppercase tracking-wider text-charcoal font-semibold mb-2">Steps</p>

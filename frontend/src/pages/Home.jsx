@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, UtensilsCrossed } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { productAPI, categoryAPI, testimonialAPI } from '../services/api';
@@ -10,6 +10,8 @@ import { Img } from '../components/Img';
 import { ProductCard, SkeletonCard } from '../components/catalog/ProductCard';
 import { QuickAddSheet } from '../components/catalog/QuickAddSheet';
 import { slugify } from '../components/catalog/CategoryRail';
+import { RecipeCard } from '../components/recipes/RecipeCard';
+import { RECIPES } from '../data/recipes';
 import { Reveal, SplitLines, Marquee } from '../components/motion/Primitives';
 import { TestimonialStage } from '../components/TestimonialStage';
 import { HealthJournal } from '../components/HealthJournal';
@@ -456,6 +458,37 @@ const Home = () => {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Cook with millets ---------- */}
+      <section className="py-16 md:py-24 px-4 bg-cream2" data-testid="home-recipes-strip">
+        <div className="max-w-7xl mx-auto">
+          <Reveal className="mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <p className="text-eyebrow uppercase text-ink mb-3 flex items-center gap-2">
+                <UtensilsCrossed className="w-3.5 h-3.5 text-jaggery" /> Cook with millets
+              </p>
+              <h2 className="font-display text-h1 text-charcoal">Tonight&apos;s dinner, one tap to cart</h2>
+            </div>
+            <Link
+              to="/recipes"
+              data-testid="home-all-recipes-link"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-leaf hover:text-jaggery hover:gap-3.5 transition-all flex-shrink-0"
+            >
+              All recipes <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Reveal>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {['ragi-dosa', 'foxtail-upma', 'kodo-pongal', 'ragi-laddu'].map((slug, i) => {
+              const r = RECIPES.find((x) => x.slug === slug);
+              return (
+                <Reveal key={slug} delay={i * 0.08}>
+                  <RecipeCard recipe={r} source="home" />
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

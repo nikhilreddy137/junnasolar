@@ -1,0 +1,55 @@
+{
+  "summary": "Tested Recipe-to-Cart feature end-to-end (frontend UI + backend analytics). All 15 recipes on /recipes render and resolve against the live catalog (164 Shopify products) with ZERO unavailable rows. Filters, ?shop=1 auto-scroll, quantity steppers, running total, bulk-add-to-cart, post-add state, View cart drawer opening via window event, mobile fixed bottom bar, global MobileStickyBar hidden on /recipes/<slug>, homepage 'Cook with millets' strip, Header 'Recipes' nav, product detail 'Cook with this' strip, Find Your Millet result 'Full recipe & basket' link, and Grain Passport all working. Backend analytics endpoint POST /api/analytics/events returns 200 for recipe events. One functional deviation from the PRD/main-agent note found on ragi-dosa (see backend_issues → frontend_issues).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "recipes.js (ragi-dosa)",
+        "issue": "Cumin row is NOT marked essential:false as intended per main-agent note. Ragi-dosa default basket renders 3 items ₹658 with all 3 checkboxes checked, instead of expected 2 items ₹485 with cumin unchecked. All other recipes with optional items (foxtail-upma, kodo-pongal, ragi-laddu, jowar-cookies, ragi-choco-muffins, etc.) correctly show ' · optional' on the appropriate rows and default them unchecked.",
+        "selector": "[data-testid=\"shop-row-checkbox-1\"] on /recipes/ragi-dosa",
+        "priority": "MEDIUM"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verified_flows": [
+    "/recipes grid shows 15 cards; filters All/Breakfast(6)/Under 15 min(4) work; recipes-filter-<id> testids present",
+    "All 15 recipe detail pages resolve every shoppable row to a SKU — 0 unavailable-notify rows across ragi-dosa, foxtail-upma, little-millet-lemon-rice, kodo-pongal, barnyard-khichdi, ragi-ambali, millet-curd-rice, jowar-roti, foxtail-pulao, ragi-laddu, foxtail-idli, multigrain-porridge, bajra-roti, jowar-cookies, ragi-choco-muffins",
+    "kodo-pongal correctly resolves Kodo Millet (Arikelu), Moong Dal, Gir Cow Ghee (400ml), Black Pepper Loose Pack, and Jeera (Cumin) — 5 rows",
+    "Ragi-dosa: pack-size line renders '700g pack · enough for ~3 batches', '1l pack · enough for ~8+ batches'; running total updates when toggling and stepping (+1 pack Ragi Flour → ₹713)",
+    "'Already have some of these?' link toggles helper text",
+    "Bulk add: clicking shop-recipe-add-btn shows shop-recipe-added-state with '3 items in your cart', toast '3 items added to cart', page did NOT navigate away",
+    "View cart button dispatches open-cart-drawer window event → cart drawer opens with Ragi Flour, Jeera (Cumin) Seeds, Groundnut Oil (₹658 subtotal) — quantities correct",
+    "?shop=1 auto-scrolls to shop module (scrollY≈746 on 390px viewport)",
+    "Mobile (390x844): shop-recipe-mobile-bar present with '3 items ₹658' + 'ADD TO CART' button; global data-testid=mobile-sticky-bar is hidden on /recipes/<slug>; mobile bar disappears after successful add",
+    "Product detail (/product/<id> for Ragi Flour): cook-with-this-strip shows 4 recipe cards",
+    "Homepage /: home-recipes-strip present, home-all-recipes-link present, Header nav /recipes present",
+    "Finder /find-your-millet/result?c=dosa.quick.first_time.mild. renders finder-recipe-full-link → /recipes/foxtail-idli?src=finder",
+    "Grain Passport /millets/ragi loads successfully",
+    "POST /api/analytics/events returns 200 for recipe_viewed and recipe_add_to_cart events"
+  ],
+  "test_report_links": [
+    "/app/backend/tests/test_finder_and_analytics.py (existing regression file, still passes for analytics endpoint per curl smoke)"
+  ],
+  "action_items": [
+    "In /app/frontend/src/data/recipes.js, add `essential: false` to the 'Cumin seeds' item in the ragi-dosa recipe (line 14) so the default basket is 2 items · ₹485 (Ragi Flour + Groundnut Oil), matching the intended UX documented in the review request."
+  ],
+  "critical_code_review_comments": [
+    "recipeCart.js resolveRecipe silently returns available:false when a match fails; a dev-only console.warn exists but there is no runtime automated guard. Consider a build-time sanity check that iterates RECIPES against a static product snapshot to fail loudly if a match regex is dropped by a Shopify rename.",
+    "RecipeDetail.jsx fetches products with per_page=200 on every mount; consider caching in a context or SWR-style hook since Recipes index + detail + product page all fetch the same list.",
+    "ShopRecipeModule fires 'recipe_shop_module_viewed' inside a useEffect whose deps intentionally omit `total`; the tracked basket_value is the initial value (fine intent), but the eslint-disable-next-line masks the issue — a useRef flag would be cleaner.",
+    "Pack rounding: parsePackSize treats 'gm' as grams and 'l/ltr/kg' as *1000 — good. However 'Groundnut Oil' has no size label so it falls back to product.name; the current name lacks a size so pack.label falls back to '1l' via the fallback — verify this doesn't mislead users (currently displays '1l pack · enough for ~8+ batches' for a bottle whose actual size may differ)."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "100%", "frontend": "95%" },
+  "test_credentials": "none (public storefront)",
+  "seed_data_creation": "none",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "After main agent flips ragi-dosa cumin to essential:false, re-verify default CTA reads 'Add 2 items to cart · ₹485' on /recipes/ragi-dosa (desktop and mobile). All other flows are green — no need to re-run the full 15-recipe resolve sweep unless recipes.js changes. Live Shopify catalog currently returns 164 products.",
+  "rca of the issue": "Main-agent note stated cumin was flipped to optional; grep of /app/frontend/src/data/recipes.js line 14 shows the ragi-dosa cumin row has no `essential: false` flag, so ShopRecipeModule's init (`r.item.essential !== false`) treats it as essential=true and pre-checks the box. Mitigation: add `essential: false` to that row."
+}

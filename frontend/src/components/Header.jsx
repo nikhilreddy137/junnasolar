@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Search, ShoppingCart, Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../contexts/CartContext';
@@ -11,9 +11,16 @@ const Header = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const { cartItemCount } = useCart();
 
+  useEffect(() => {
+    const open = () => setCartOpen(true);
+    window.addEventListener('open-cart-drawer', open);
+    return () => window.removeEventListener('open-cart-drawer', open);
+  }, []);
+
   const navItems = [
     { name: 'Millets', href: '/collections/millets' },
     { name: 'Grain Guide', href: '/millets' },
+    { name: 'Recipes', href: '/recipes' },
     { name: 'Flours', href: '/collections/millet-flours' },
     { name: 'Ravas', href: '/collections/idli-and-upma-ravas' },
     { name: 'Rices', href: '/collections/rices' },

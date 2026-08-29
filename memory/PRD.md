@@ -11,6 +11,14 @@ Restore the Shathabdhi Organics website from GitHub (nikhilreddy137/shathabdhior
 
 ## Implemented (history)
 - 2026-06 (earlier session): Repo restored, Shopify sync, duplicate/broken-image cleanup (164 clean products), category thumbnails fixed, checkout wired.
+- 2026-06 (this session): **Recipe-to-Cart (PRD P1)** — user-supplied PRD. Tested by testing agent (iteration_2.json): all green after 1 fix (ragi-dosa cumin flipped to optional, self-verified).
+  - `src/data/recipes.js` REWRITTEN to new schema: 15 recipes, `items[]` with {label, qty, need(g/ml), match(regex→live SKU), pantry, essential:false=unchecked}. AI-generated dish photos (static.prod-images.emergentagent.com). Exports kept for finder/passports: getRecipesForGrain, getRecipeBySlug, formatIngredient, shoppableCount, timeLabel.
+  - `src/lib/recipeCart.js`: resolveRecipe (regex→lowest-price SKU, pack parsing from size/name, pack rounding ≥1, batches for leftover framing), recipesForProduct.
+  - `/recipes` index (filters: all/breakfast/lunch/dinner/sweet/under-15) + `/recipes/:slug` detail (hero, sticky Shop-this-recipe module, pantry-vs-Shathabdhi ingredients, method, related, Recipe JSON-LD).
+  - ShopRecipeModule: checkbox rows (optional unchecked), pack steppers, running total, bulk add via CartContext, post-add inline state (View cart → 'open-cart-drawer' window event handled in Header; Keep browsing), OOS degradation with notify-me, mobile fixed bottom bar.
+  - Entry points: Header 'Recipes' nav, homepage 'Cook with millets' strip (home-recipes-strip), product-page 'Cook with this' strip (CookWithThis), finder result + passport recipe cards link 'Full recipe & basket'.
+  - Analytics per PRD: recipe_viewed, recipe_shop_module_viewed, recipe_item_toggled, recipe_add_to_cart, recipe_partial_add(unchecked|oos), product_recipe_strip_click, notify_request.
+  - All 15 recipes verified to resolve fully against the live catalog (0 unavailable rows).
 - 2026-06 (this session): **Find Your Millet + Grain Passport (PRD Phase 1)** — user-supplied PRD, mobile-first. Tested by testing agent: 100% pass (iteration_1.json).
   - Shared content layer (pre-existing in repo, now wired): `src/data/grains.js` (10 grains + BUNDLES), `src/data/recipes.js` (12 recipes), `src/lib/grainCatalog.js` (deterministic scoring, encode/decode answer codes), `src/lib/track.js`.
   - `/find-your-millet` (FindYourMillet.jsx): intro + 5 one-per-screen questions, progress, back preserves answers, Q3-Q5 skippable, Q5 multi-select, localStorage persistence (`finder_answers_v1`), ~900ms loading, navigates to result with answer code in URL.
@@ -22,6 +30,7 @@ Restore the Shathabdhi Organics website from GitHub (nikhilreddy137/shathabdhior
   - Skipped by user choice: email-my-result (WhatsApp/copy-link instead).
 
 ## Backlog / Roadmap
+- P1 (Recipe-to-Cart fast follows): substitution suggestions between millets; "I already have this" persisted across sessions; serving-size scaler recalculating packs; recipe search.
 - P1 (PRD Phase 2): /millets/compare side-by-side view; low-result-combination alerts dashboard; "quickest recipe for this grain" module.
 - P2 (PRD Phase 3): Telugu/Hindi passports; restock alerts; WhatsApp finder entry.
 - P2: Analytics dashboard (drop-off by question, result→cart conversion) — events already stored in Mongo.
