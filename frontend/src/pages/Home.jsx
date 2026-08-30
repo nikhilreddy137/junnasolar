@@ -18,11 +18,28 @@ import { HealthJournal } from '../components/HealthJournal';
 import { StoreVisit } from '../components/StoreVisit';
 import { Seo } from '../components/Seo';
 
-const HERO_VIDEOS = [
-  // First video stays the current one, per request.
-  'https://assets.mixkit.co/videos/48769/48769-720.mp4', // hands cradling heritage grain
-  'https://assets.mixkit.co/videos/2122/2122-1080.mp4', // crop fields at sunrise (Full HD)
-  'https://assets.mixkit.co/videos/520/520-1080.mp4', // sunlight through tall forest trees (Full HD)
+const HERO_SLIDES = [
+  {
+    video: 'https://assets.mixkit.co/videos/48769/48769-720.mp4', // hands cradling heritage millet grain
+    eyebrow: 'Siridhanya millets · The longevity grain',
+    line1: 'Eat like the people',
+    line2: 'who live to 100',
+    body: 'Millets fed the farmers of Telangana who worked their fields into their nineties — low-GI, mineral-dense grains that keep blood sugar steady, hearts strong and years long. The original longevity diet, unchanged for a century.',
+  },
+  {
+    video: 'https://assets.mixkit.co/videos/2122/2122-1080.mp4', // crop fields at sunrise
+    eyebrow: 'Direct from the farmer · Telangana',
+    line1: 'A century of soil,',
+    line2: 'in every grain',
+    body: 'Shathabdhi means a hundred years — the way our grain was always grown. Heritage millets, hand-pounded spices and cold-pressed oils from 2,400+ women farmers in Telangana. Zero chemicals, ever.',
+  },
+  {
+    video: 'https://assets.mixkit.co/videos/520/520-1080.mp4', // sunlight through tall trees
+    eyebrow: 'Zero chemicals · Ever',
+    line1: 'Grown slow,',
+    line2: 'the honest way',
+    body: 'No synthetic pesticides, no refined shortcuts. Just living soil, heirloom seed and patient hands — food that works as hard for your health as our farmers do to grow it.',
+  },
 ];
 
 const MARQUEE_ITEMS = [  'Heritage millets',
@@ -93,8 +110,8 @@ const Home = () => {
 
   useEffect(() => {
     const id = setInterval(() => {
-      setActiveVideo((i) => (i + 1) % HERO_VIDEOS.length);
-    }, 6500);
+      setActiveVideo((i) => (i + 1) % HERO_SLIDES.length);
+    }, 8000);
     return () => clearInterval(id);
   }, []);
 
@@ -187,9 +204,9 @@ const Home = () => {
       {/* ---------- Kinetic hero ---------- */}
       <section ref={heroRef} className="relative min-h-[92svh] bg-charcoal overflow-hidden flex items-end" data-testid="hero-carousel">
         <motion.div style={{ y: videoY }} className="absolute inset-0 will-change-transform">
-          {HERO_VIDEOS.map((src, i) => (
+          {HERO_SLIDES.map((slide, i) => (
             <video
-              key={src}
+              key={slide.video}
               autoPlay
               muted
               loop
@@ -199,7 +216,7 @@ const Home = () => {
               className={`absolute inset-0 w-full h-full object-cover hero-zoom transition-opacity duration-[1200ms] ease-in-out ${i === activeVideo ? 'opacity-100' : 'opacity-0'}`}
               data-testid={i === 0 ? 'hero-video' : `hero-video-${i}`}
             >
-              <source src={src} type="video/mp4" />
+              <source src={slide.video} type="video/mp4" />
             </video>
           ))}
         </motion.div>
@@ -214,7 +231,7 @@ const Home = () => {
         <div className="absolute inset-0 grain opacity-[0.08] mix-blend-overlay pointer-events-none"></div>
 
         <div className="absolute z-20 top-24 right-4 md:top-28 md:right-8 flex items-center gap-2" data-testid="hero-video-dots">
-          {HERO_VIDEOS.map((_, i) => (
+          {HERO_SLIDES.map((_, i) => (
             <button
               key={i}
               type="button"
@@ -227,42 +244,49 @@ const Home = () => {
         </div>
 
         <motion.div style={{ opacity: contentOpacity }} className="relative z-10 w-full max-w-7xl mx-auto px-4 pb-14 md:pb-20 pt-40">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.05 }}
-            className="text-eyebrow uppercase text-gold mb-5 flex items-center gap-3"
-          >
-            <span className="h-px w-10 bg-gold inline-block"></span>
-            Direct from the farmer · Telangana
-          </motion.p>
+          <div key={activeVideo}>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.05 }}
+              className="text-eyebrow uppercase text-gold mb-5 flex items-center gap-3"
+              data-testid="hero-eyebrow"
+            >
+              <span className="h-px w-10 bg-gold inline-block"></span>
+              {HERO_SLIDES[activeVideo].eyebrow}
+            </motion.p>
 
-          <h1 className="font-display text-white mb-6" style={{ fontSize: 'clamp(3rem, 1.5rem + 7vw, 7rem)', lineHeight: 1.02, letterSpacing: '-0.02em' }} data-testid="hero-title">
-            <SplitLines
-              lines={['A century of soil,']}
-              delay={0.2}
-            />
-            <span className="block overflow-hidden">
-              <motion.span
-                className="block italic text-gold"
-                initial={{ y: '112%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 1, delay: 0.33, ease: [0.22, 1, 0.36, 1] }}
-              >
-                in every grain
-              </motion.span>
-            </span>
-          </h1>
+            <h1 className="font-display text-white mb-6" style={{ fontSize: 'clamp(3rem, 1.5rem + 7vw, 7rem)', lineHeight: 1.02, letterSpacing: '-0.02em' }} data-testid="hero-title">
+              <SplitLines
+                lines={[HERO_SLIDES[activeVideo].line1]}
+                delay={0.2}
+              />
+              <span className="block overflow-hidden">
+                <motion.span
+                  className="block italic text-gold"
+                  initial={{ y: '112%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 1, delay: 0.33, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {HERO_SLIDES[activeVideo].line2}
+                </motion.span>
+              </span>
+            </h1>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.65 }}
+          <div
             className="flex flex-col md:flex-row md:items-end md:justify-between gap-8"
           >
-            <p className="text-body-lg text-cream/85 font-light measure max-w-xl">
-              Shathabdhi means a hundred years — the way our grain was always grown. Heritage millets, hand-pounded spices and cold-pressed oils from 2,400+ women farmers in Telangana. Zero chemicals, ever.
-            </p>
+            <motion.p
+              key={`body-${activeVideo}`}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.65 }}
+              className="text-body-lg text-cream/85 font-light measure max-w-xl"
+              data-testid="hero-body"
+            >
+              {HERO_SLIDES[activeVideo].body}
+            </motion.p>
             <div className="flex flex-wrap gap-3 flex-shrink-0">
               <Link
                 to="/collections/millets"
@@ -280,7 +304,7 @@ const Home = () => {
                 Our story
               </Link>
             </div>
-          </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0 }}

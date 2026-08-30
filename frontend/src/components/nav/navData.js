@@ -42,6 +42,15 @@ export const SHOP_MENU = {
         { name: 'Processed Products', href: '/collections/processed-products' },
       ],
     },
+    {
+      heading: 'Shop by Benefit',
+      benefit: true,
+      links: [
+        { name: 'Diabetic-friendly', href: '/collections/best-sellers?benefits=Diabetic%20Friendly', id: 'benefit-diabetic-friendly' },
+        { name: 'High-protein', href: '/collections/best-sellers?benefits=High%20Protein', id: 'benefit-high-protein' },
+        { name: 'Gluten-free', href: '/collections/best-sellers?benefits=Gluten-Free', id: 'benefit-gluten-free' },
+      ],
+    },
   ],
   promo: {
     image: 'https://static.prod-images.emergentagent.com/jobs/062af268-9cc9-4399-90a3-f4419563ade8/images/f138715b6d32de8bb9582a2a4bca448b05c9d6028b7b8fc67e1c9c3b9b6f8c59.jpeg',

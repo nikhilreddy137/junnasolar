@@ -229,12 +229,31 @@ def _shopify_product_to_local(sp: dict, existing: dict = None) -> dict:
         "sizes": sizes or [{"size": "Default", "price": 0.0}],
         "image": image,
         "badge": badge,
-        "benefits": tags,
+        "benefits": derive_benefits(sp["title"], category, tags),
         "origin": origin,
         "shopify_product_id": str(sp["id"]),
         "shopify_variant_id": str(variants[0]["id"]) if variants else None,
         "updated_at": datetime.now(timezone.utc),
     }
+
+
+GRAIN_CATS = {"Millets", "Millet Flours", "Idli & Upma Ravas"}
+GF_CATS = GRAIN_CATS | {"Rices", "Dals", "Dals & Pulses"}
+PROTEIN_CATS = {"Dals", "Dals & Pulses"}
+PROTEIN_RE = re.compile(r"peanut|almond|cashew|pista|moong|chana|urad|toor|masur|sesame seed", re.I)
+SUGARY_RE = re.compile(r"chikki|laddu|choco|muffin|cookie|sweet|jaggery|halwa", re.I)
+WHEAT_RE = re.compile(r"atta|multi.?grain", re.I)
+
+
+def derive_benefits(name: str, category: str, tags: list) -> list:
+    b = set(tags or [])
+    if category in GRAIN_CATS and not SUGARY_RE.search(name):
+        b.update(["Diabetic Friendly", "Low GI"])
+    if category in GF_CATS and not WHEAT_RE.search(name):
+        b.add("Gluten-Free")
+    if category in PROTEIN_CATS or PROTEIN_RE.search(name):
+        b.add("High Protein")
+    return sorted(b)
 
 
 async def create_storefront_checkout(settings: dict, line_items: list) -> str:

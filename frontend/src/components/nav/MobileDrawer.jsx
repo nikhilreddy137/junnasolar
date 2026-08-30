@@ -134,7 +134,7 @@ export const MobileDrawer = ({ open, onClose, returnFocusRef }) => {
                     <div key={col.heading} className="mb-3">
                       <p className="text-[11px] uppercase tracking-[0.08em] text-ink pl-3 pt-2 pb-1">{col.heading}</p>
                       {col.links.map((l) => (
-                        <DrawerLink key={l.name} to={l.href} onClose={onClose} testId={`drawer-link-${l.href.split('/').pop()}`}>{l.name}</DrawerLink>
+                        <DrawerLink key={l.name} to={l.href} onClose={onClose} testId={`drawer-link-${(l.id || l.href.split('/').pop()).replace(/[^a-zA-Z0-9-]/g, '-')}`}>{l.name}</DrawerLink>
                       ))}
                     </div>
                   ))}
