@@ -6,7 +6,10 @@ import { track } from '../lib/track';
 
 const labelForUse = (id) => USE_CASES.find((u) => u.id === id)?.label.split(' or ')[0] || id;
 
+const GRAIN_CATEGORIES = ['Millets', 'Millet Flours', 'Idli & Upma Ravas'];
+
 export const PassportSummary = ({ product }) => {
+  if (!GRAIN_CATEGORIES.includes(product.category)) return null;
   const grain = GRAINS.find((g) => g.match.test(product.name));
   if (!grain) return null;
 

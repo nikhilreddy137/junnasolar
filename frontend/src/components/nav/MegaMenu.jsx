@@ -27,18 +27,18 @@ export const MegaPanel = ({ menu, onClose, panelRef }) => (
     onKeyDown={(e) => panelKeyNav(e, panelRef, onClose)}
     className="absolute left-0 right-0 top-full bg-cream border-t border-soil/10 shadow-[0_12px_32px_rgba(62,42,30,0.08)] animate-in fade-in slide-in-from-top-1 duration-200 motion-reduce:animate-none"
   >
-    <div className="max-w-7xl mx-auto px-6 lg:px-12 py-10 grid grid-cols-4 gap-12">
+    <div className="max-w-7xl mx-auto px-6 lg:px-10 py-10 grid grid-cols-5 gap-8 xl:gap-10">
       {menu.columns.map((col) => (
         <div key={col.heading}>
           <p className="text-xs uppercase tracking-[0.08em] text-ink mb-4">{col.heading}</p>
-          <ul className="space-y-3">
+          <ul className="space-y-2.5">
             {col.links.map((l) => (
               <li key={l.name}>
                 <Link
                   to={l.href}
                   onClick={() => onClose()}
                   data-testid={`mega-link-${l.href.split('/').pop()}`}
-                  className="text-[15px] text-charcoal hover:text-soil border-b border-transparent hover:border-soil pb-px transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jaggery"
+                  className="text-[14px] xl:text-[15px] text-charcoal hover:text-soil border-b border-transparent hover:border-soil pb-px transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jaggery"
                 >
                   {l.name}
                 </Link>

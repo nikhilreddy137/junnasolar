@@ -3,7 +3,7 @@ import { RECIPES } from '../data/recipes';
 
 export const inferFormat = (name) => {
   const n = name.toLowerCase();
-  if (/flour/.test(n)) return 'flour';
+  if (/flour|atta/.test(n)) return 'flour';
   if (/rava|vermicelli|pasta/.test(n)) return 'rava';
   if (/mix |mix$|combo|soup/.test(n)) return 'mix';
   if (/cookie|crisp|chudwa|chikki|laddu|muffin|choco|flakes/.test(n)) return 'ready_to_eat';

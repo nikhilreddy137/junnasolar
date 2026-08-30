@@ -11,6 +11,7 @@ Restore the Shathabdhi Organics website from GitHub (nikhilreddy137/shathabdhior
 
 ## Implemented (history)
 - 2026-06 (earlier session): Repo restored, Shopify sync, duplicate/broken-image cleanup (164 clean products), category thumbnails fixed, checkout wired.
+- 2026-06 (this session): **Bug fixes (user-reported, verified iteration_4.json)**: mega menu expanded to 4 columns covering ALL 21 categories (slugs match PATH_TO_CATEGORY in BestSellers.jsx); PassportSummary gated to categories Millets/Millet Flours/Idli & Upma Ravas (no more passports on muffins/snacks); inferFormat treats 'atta' as flour.
 - 2026-06 (this session): **Header & Navigation Redesign (PRD)** — tested by testing agent: 100% pass (iteration_3.json).
   - 17-item nav collapsed to 4 top-level: Shop (mega menu: Grains & Millets / Pantry / Snacks & Sweets + promo tile → /collections/best-sellers), Grain Guide (/millets), Learn (Recipes, Health Benefits, Blog), About (Our Story, Social, Contact). Renames per PRD.
   - Files: components/Header.jsx (rewritten), components/nav/{navData.js, MegaMenu.jsx, InlineSearch.jsx, MobileDrawer.jsx}.

@@ -1,0 +1,22 @@
+{
+  "summary": "Frontend-only regression for 2 user-reported bug fixes (mega menu routing/coverage + PassportSummary gating) plus surrounding regression. All targeted flows PASS. Mega menu shows 4 columns + promo covering all 21 categories with slugs that match PATH_TO_CATEGORY; every clicked link (ghee, spices-and-powders, honey, dals-and-pulses, health-drinks, fruits-and-vegetables, millets) lands on the correct filtered collection with the correct H1 and 'Clear all' chip; menu closes on navigation; no overflow at 1280px or 1024px. PassportSummary correctly HIDDEN on Ragi Muffin (id e72e...), Jowar Cookies, D-Lite Jowar Millet Chikki Bar. PassportSummary correctly SHOWN on Sprouted Ragi Flour (Grain Passport · Ragulu, link=/millets/ragi), Foxtail Millet Korralu (link=/millets/foxtail-millet), Yellow Jowar Idli Rava (link=/millets/white-jowar). Mobile drawer at 390px lists all 21 links; drawer-link-ghee navigates to /collections/ghee and drawer closes. /millets/white-jowar 'Available formats' Flour chip resolves to Jowar Flour (700g) — confirms inferFormat atta/flour fix. Promo tile → /collections/best-sellers. Inline search returns matches for 'ragi'. /recipes/ragi-dosa resolves 3 product rows with an Add button. Finder result /find-your-millet/result?c=dosa.quick.first_time.mild. renders 'Your match: Foxtail Millet · Korralu' card.",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "MegaMenu link data-testid uses href.split('/').pop() which works for /collections/<slug>; safe as long as slugs stay unique. Fine.",
+    "PassportSummary GRAIN_CATEGORIES gate is a hard-coded list of 3 category names; if backend renames a category the passport will silently disappear. Consider driving from a shared constant.",
+    "inferFormat regex /flour|atta/ correctly promotes 'atta' to 'flour'; ensure future 'atta cookie' style SKUs don't get misclassified — the muffin/cookie regex is evaluated later so ordering matters (flour test runs first)."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "n/a", "frontend": "100%" },
+  "seed_data_creation": "",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Both user-reported bugs are verified fixed. Mega menu at 1280 renders 4 link columns + promo (grid-cols-5). All 21 mega-link-<slug> testids exist and route to filtered collection pages via PATH_TO_CATEGORY in BestSellers.jsx. PassportSummary gates on GRAIN_CATEGORIES = ['Millets','Millet Flours','Idli & Upma Ravas']. inferFormat treats 'atta' as flour — verified through /millets/white-jowar Available formats → Jowar Flour (700g). Mobile drawer at 390px uses data-testid drawer-accordion-shop and drawer-link-<slug>."
+}
