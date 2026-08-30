@@ -32,6 +32,7 @@ function App() {
         <SmoothScroll>
         <CartProvider>
           <Header />
+          <main id="main">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/collections/:slug" element={<BestSellers />} />
@@ -51,6 +52,7 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </main>
           <Footer />
           <WhatsAppButton />
           <MobileStickyBar />

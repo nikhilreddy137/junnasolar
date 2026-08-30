@@ -52,13 +52,13 @@ const Footer = () => {
           <div>
             <h4 className="text-cream text-eyebrow uppercase mb-6">Quick Links</h4>
             <ul className="space-y-3 text-sm">
-              <li><Link to="/about" className="text-cream/60 hover:text-cream transition-colors">About Us</Link></li>
-              <li><Link to="/health" className="text-cream/60 hover:text-cream transition-colors">Health Journal</Link></li>
+              <li><Link to="/about" className="text-cream/60 hover:text-cream transition-colors">Our Story</Link></li>
+              <li><Link to="/millets" className="text-cream/60 hover:text-cream transition-colors">Grain Guide</Link></li>
+              <li><Link to="/recipes" className="text-cream/60 hover:text-cream transition-colors">Recipes</Link></li>
+              <li><Link to="/health" className="text-cream/60 hover:text-cream transition-colors">Health Benefits</Link></li>
               <li><Link to="/blog" className="text-cream/60 hover:text-cream transition-colors">Blog</Link></li>
-              <li><a href="#" className="text-cream/60 hover:text-cream transition-colors">Our Story</a></li>
-              <li><a href="#" className="text-cream/60 hover:text-cream transition-colors">Sustainability</a></li>
-              <li><a href="#" className="text-cream/60 hover:text-cream transition-colors">Certifications</a></li>
-              <li><a href="#" className="text-cream/60 hover:text-cream transition-colors">Blog</a></li>
+              <li><Link to="/social" data-testid="footer-social-link" className="text-cream/60 hover:text-cream transition-colors">Social</Link></li>
+              <li><Link to="/contact" data-testid="footer-contact-link" className="text-cream/60 hover:text-cream transition-colors">Contact</Link></li>
             </ul>
           </div>
 

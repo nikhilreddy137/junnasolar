@@ -11,6 +11,13 @@ Restore the Shathabdhi Organics website from GitHub (nikhilreddy137/shathabdhior
 
 ## Implemented (history)
 - 2026-06 (earlier session): Repo restored, Shopify sync, duplicate/broken-image cleanup (164 clean products), category thumbnails fixed, checkout wired.
+- 2026-06 (this session): **Header & Navigation Redesign (PRD)** — tested by testing agent: 100% pass (iteration_3.json).
+  - 17-item nav collapsed to 4 top-level: Shop (mega menu: Grains & Millets / Pantry / Snacks & Sweets + promo tile → /collections/best-sellers), Grain Guide (/millets), Learn (Recipes, Health Benefits, Blog), About (Our Story, Social, Contact). Renames per PRD.
+  - Files: components/Header.jsx (rewritten), components/nav/{navData.js, MegaMenu.jsx, InlineSearch.jsx, MobileDrawer.jsx}.
+  - Desktop: 3-zone grid, hover-intent (120ms/200ms grace), Esc/outside/route-change close, single-open, sticky shrink 84→64px past 80px, reduced-motion respected, inline expanding search with live results dropdown (productAPI.search — NOTE: API returns data.results).
+  - Mobile <1024: 60px header, drawer (full-screen <768 / 420px tablet) with pinned live search, single-open accordions, WhatsApp/social footer, focus trap, scroll lock, focus return. Mobile search icon opens old SearchOverlay.
+  - A11y: skip-to-content → <main id="main"> in App.js, aria attrs, arrow-key panel nav, 44px targets, cart badge aria-label + 9+ cap. Footer: Social/Contact/Grain Guide/Recipes links added.
+  - Skipped by user choice: "Our Farmers" page. Phase-3 (nav click analytics, bottom tab bar, shop-by-benefit column) not built.
 - 2026-06 (this session): **Recipe-to-Cart (PRD P1)** — user-supplied PRD. Tested by testing agent (iteration_2.json): all green after 1 fix (ragi-dosa cumin flipped to optional, self-verified).
   - `src/data/recipes.js` REWRITTEN to new schema: 15 recipes, `items[]` with {label, qty, need(g/ml), match(regex→live SKU), pantry, essential:false=unchecked}. AI-generated dish photos (static.prod-images.emergentagent.com). Exports kept for finder/passports: getRecipesForGrain, getRecipeBySlug, formatIngredient, shoppableCount, timeLabel.
   - `src/lib/recipeCart.js`: resolveRecipe (regex→lowest-price SKU, pack parsing from size/name, pack rounding ≥1, batches for leftover framing), recipesForProduct.
